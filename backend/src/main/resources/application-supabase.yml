@@ -1,0 +1,9 @@
+# Supabase Postgres. Activate with: --spring.profiles.active=local,supabase
+# Put the database password in backend/.env as DB_PASSWORD (see backend/.env.example).
+spring:
+  datasource:
+    # Direct connection. If it fails to connect (this host is IPv6-only on Supabase unless you buy
+    # the IPv4 add-on), set DB_URL in backend/.env to the Session pooler URL from the dashboard.
+    url: ${DB_URL:jdbc:postgresql://db.kzvpvextcpbhnfnbcnkr.supabase.co:5432/postgres?sslmode=require&currentSchema=app}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD} # no default: startup fails clearly if it is missing

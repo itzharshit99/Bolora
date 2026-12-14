@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: invoice-management
+  config:
+    # Reads secrets such as DB_PASSWORD from backend/.env (git-ignored) when you run from backend/
+    import: optional:file:.env[.properties]
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/invoice_management}
+    username: ${DB_USERNAME:invoice}
+    password: ${DB_PASSWORD:invoice}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5} # hosted Postgres plans cap connections; keep this small
+      connection-timeout: 10000
+  flyway:
+    # All tables live in the "app" schema, never in "public". Flyway creates it on first run
+    # and keeps its own history table (flyway_schema_history) there.
+    schemas: app
+    default-schema: app
+    create-schemas: true
+    locations: classpath:db/migration
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none # schema is owned by Flyway migrations, never by Hibernate
+    properties:
+      hibernate:
+        default_schema: app
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+# Profiles:
+#   local  - developer machine (docker-compose services)
+#   api    - serves HTTP traffic
+#   worker - runs scheduled jobs, event listeners and integrations

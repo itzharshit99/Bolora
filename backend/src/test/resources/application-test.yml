@@ -1,0 +1,7 @@
+# Active in tests that extend AbstractIntegrationTest.
+# The datasource itself comes from the Testcontainers @ServiceConnection, not from here.
+spring:
+  jpa:
+    hibernate:
+      # Fail fast if a future @Entity does not match what the Flyway migrations created.
+      ddl-auto: validate

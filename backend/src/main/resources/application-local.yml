@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.invoicemanagement: DEBUG
+    org.springframework.modulith: DEBUG
