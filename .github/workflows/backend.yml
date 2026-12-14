@@ -43,7 +43,7 @@ jobs:
           java-version: "21"
 
       # Caches Gradle dependencies and build output between runs; verifies the wrapper jar.
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       # Docker is preinstalled on ubuntu-latest, so Testcontainers just works.
       # No database secrets are needed: tests use a throwaway Postgres container.
