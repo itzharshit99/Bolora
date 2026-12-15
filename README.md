@@ -83,7 +83,7 @@ cd backend
 # web
 cd web
 npm install
-npm run dev
+npm run dev             # http://localhost:5173, sign in with any email and code 123456 (dev only)
 ```
 
 ## Still to set up
